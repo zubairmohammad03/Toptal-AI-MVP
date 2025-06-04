@@ -4,11 +4,11 @@ module.exports = {
   up: async (queryInterface, Sequelize) => {
     await queryInterface.createTable("users", {
       id: {
-        type: Sequelize.UUID,
-        defaultValue: Sequelize.UUIDV4,
+        type: Sequelize.INTEGER,
         primaryKey: true,
+        autoIncrement: true,
       },
-      firebaseUid: {
+      firebase_uid: {
         type: Sequelize.STRING,
         allowNull: false,
         unique: true,
@@ -20,28 +20,30 @@ module.exports = {
       },
       name: {
         type: Sequelize.STRING,
-        allowNull: false,
+        allowNull: true,
       },
       role: {
-        type: Sequelize.ENUM("ADMIN", "RECRUITER", "CANDIDATE"),
+        type: Sequelize.STRING,
         allowNull: false,
-        defaultValue: "CANDIDATE",
+        defaultValue: "user",
       },
       picture: {
         type: Sequelize.STRING,
         allowNull: true,
       },
-      lastLogin: {
+      last_login: {
         type: Sequelize.DATE,
         allowNull: true,
       },
-      createdAt: {
+      created_at: {
         type: Sequelize.DATE,
         allowNull: false,
+        defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
       },
-      updatedAt: {
+      updated_at: {
         type: Sequelize.DATE,
         allowNull: false,
+        defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
       },
     });
   },
