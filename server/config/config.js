@@ -4,13 +4,13 @@ module.exports = {
   development: {
     url:
       process.env.DATABASE_URL ||
-      "postgresql://localhost:5432/toptal_midOffice_ai",
+      "postgres://toptal_user:toptalAi@127.0.0.1:5432/toptal_ai",
     dialect: "postgres",
   },
   test: {
     url:
       process.env.DATABASE_URL ||
-      "postgresql://localhost:5432/toptal_midOffice_ai_test",
+      "postgres://toptal_user:toptalAi@127.0.0.1:5432/toptal_ai",
     dialect: "postgres",
   },
   production: {

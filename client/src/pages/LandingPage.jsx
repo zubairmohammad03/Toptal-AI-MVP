@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import "../styles/landingPage.css";
 import Spline from "@splinetool/react-spline";
-import { Navigate } from "react-router-dom";
+// import { Navigate } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 
 export default function LandingPage() {

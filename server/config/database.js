@@ -1,29 +1,23 @@
 const { Sequelize } = require("sequelize");
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 
-const sequelize = new Sequelize(process.env.DATABASE_URL, {
+// Guard: fail fast if DATABASE_URL is missing
+const url = process.env.DATABASE_URL && process.env.DATABASE_URL.trim();
+if (!url) {
+  throw new Error(
+    "❌ DATABASE_URL is missing/empty. Put it in server/.env or use discrete DB_* vars."
+  );
+}
+
+
+
+// Create Sequelize using the URI form
+const sequelize = new Sequelize(url, {
   dialect: "postgres",
-  logging: false, // Set to console.log to see SQL queries
-  define: {
-    timestamps: true,
-    underscored: true,
-  },
-  pool: {
-    max: 5,
-    min: 0,
-    acquire: 30000,
-    idle: 10000,
-  },
+  logging: false,
+  define: { timestamps: true, underscored: true },
+  pool: { max: 5, min: 0, acquire: 30000, idle: 10000 },
 });
-
-// Test the connection
-sequelize
-  .authenticate()
-  .then(() => {
-    console.log("Database connection has been established successfully.");
-  })
-  .catch((err) => {
-    console.error("Unable to connect to the database:", err);
-  });
 
 module.exports = sequelize;
